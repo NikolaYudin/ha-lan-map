@@ -1,0 +1,32 @@
+# Пример вида Home Assistant (тип sections): карта сети на всю ширину,
+# под ней — список всех устройств. Обе карточки должны быть добавлены
+# как ресурсы (JavaScript module): /local/lan-map-card.js, /local/lan-list-card.js.
+type: sections
+max_columns: 3
+sections:
+  - type: grid
+    column_span: 3
+    cards:
+      - type: custom:lan-map-card
+        entity: sensor.lan_devices
+        title: Карта сети
+        height: fill
+        aspect: 3
+        grid_rows: 9
+        grid_options:
+          columns: full
+          rows: 9
+  - type: grid
+    column_span: 2
+    cards:
+      - type: heading
+        heading: Устройства
+      - type: custom:lan-list-card
+        entity: sensor.lan_devices
+        title: Все устройства сети
+        show_ports: true
+        columns: 3
+        compact: true
+        new_hours: 24
+        grid_options:
+          columns: full

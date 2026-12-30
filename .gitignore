@@ -1,0 +1,27 @@
+# Локальная конфигурация сканера и история устройств
+scanner/config.json
+scanner/state.json
+scanner/state.json.tmp
+scanner/scan.log
+scanner/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Резервные копии дашборда и локальные секреты
+dashboard-views.backup.json
+*.bak
+ha_token
+.env
+.env.*
+
+# Редакторы и ОС
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

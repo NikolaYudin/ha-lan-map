@@ -1,0 +1,24 @@
+{
+  "subnet": "192.168.1.0/24",
+  "ports": [80, 443, 22, 53, 445, 554, 8123, 8006, 1883, 6668],
+  "timeout": 0.35,
+  "concurrency": 64,
+  "interval_seconds": 300,
+  "recent_hours": 24,
+  "prune_days": 30,
+  "ha_url": "http://192.168.1.10:8123",
+  "token_file": "~/.config/lan-map/ha_token",
+  "entity_prefix": "lan",
+  "publish_device_entities": true,
+  "state_file": "state.json",
+
+  "resolve_names": true,
+  "ssdp": true,
+  "netbios": true,
+  "http_title": true,
+
+  "names": {
+    "aa:bb:cc:dd:ee:ff": "Имя по MAC (приоритет)",
+    "192.168.1.100": "Имя по IP (запасной вариант)"
+  }
+}
