@@ -11,4 +11,4 @@
   высота (`auto`, `fill`, `100%`, фиксированная), зум и панорамирование.
 - `card/lan-list-card.js` — компактный список всех устройств с фильтрами,
   поиском, бейджем «новое» и автоколонками.
-- Документация, пример `config.example.json` и `examples/dashboard.yaml`.
+- Документация, пример `config.example.json`, `examples/dashboard.yaml` и скриншот `screenshots/desktop.png`.

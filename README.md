@@ -1,8 +1,21 @@
-# LAN Map for Home Assistant
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/github/license/NikolaYudin/ha-lan-map?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/Home%20Assistant-Lovelace-41BDF5?style=flat-square&logo=homeassistant" alt="HA">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+</p>
 
-Карта домашней сети для Home Assistant: лёгкий сканер подсети на Python и две
-кастомные Lovelace-карты — блок-схема сети и единый список устройств
-(LAN + Zigbee + Bluetooth + Matter).
+<h1 align="center">🗺️ LAN Map</h1>
+
+<p align="center">
+  Карта домашней сети для Home Assistant:<br>
+  TCP/ARP-сканер подсети и две Lovelace-карты — блок-схема сети и единый список устройств<br>
+  <i>LAN · Zigbee · Bluetooth · Matter · без HACS-зависимостей для карт</i>
+</p>
+
+<p align="center">
+  <img src="screenshots/desktop.png" width="100%">
+</p>
 
 Сканер работает без root и raw-сокетов, публикует устройства в Home Assistant
 через REST API. Карты не требуют внешних библиотек и используют данные
@@ -11,41 +24,43 @@
 ```
 ├── scanner/
 │   ├── lan_scan.py          # сканер и публикация сенсоров в HA
-│   ├── config.example.json  # пример конфигурации
-│   └── config.json          # ваша конфигурация (не коммитится)
+│   └── config.example.json  # пример конфигурации (config.json не коммитится)
 ├── card/
 │   ├── lan-map-card.js      # блок-схема сети
 │   └── lan-list-card.js     # список всех устройств
 ├── examples/
 │   └── dashboard.yaml       # пример карточек для дашборда
+├── screenshots/
+│   └── desktop.png          # скриншот карточек (демо-данные)
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
 
-## Возможности
+## ✨ Что внутри
 
-- **Сканер подсети** — TCP-подключения к списку портов, ARP-таблица, история
+- 🌐 **Сканер подсети** — TCP-подключения к списку портов, ARP-таблица, история
   устройств по MAC (`online` / `recent` / `offline`).
-- **Определение имён** — вручную (`names` в конфиге), SSDP/UPnP, NetBIOS,
+- 🏷️ **Определение имён** — вручную (`names` в конфиге), SSDP/UPnP, NetBIOS,
   HTTP/HTTPS (`<title>` / `Server`), reverse DNS. Для каждого имени сохраняется
   источник (`name_source`).
-- **Новые устройства** — у устройства есть `first_seen`, отдельный сенсор
+- 🆕 **Новые устройства** — у устройства есть `first_seen`, отдельный сенсор
   `sensor.lan_new` и флаг `announced` для уведомлений без дублей.
-- **Карта сети** — иерархическая блок-схема `Интернет → Маршрутизатор → LAN /
+- 🗺️ **Карта сети** — иерархическая блок-схема `Интернет → Маршрутизатор → LAN /
   Zigbee / Bluetooth → устройства`, зум, панорамирование, детали по клику,
   адаптивная высота.
-- **Список устройств** — компактная таблица в 1–4 колонки, вкладки
+- 📋 **Список устройств** — компактная таблица в 1–4 колонки, вкладки
   Все / LAN / Zigbee / Bluetooth / Matter, поиск, бейдж «новое», без дублей
   между сканером и реестром HA.
 
-## Требования
+## 🧩 Требования
 
 - Home Assistant с Lovelace (режим хранения конфигурации — любой).
 - Хост для сканера: Linux с `iproute2` (`ip neigh`, `ip route`) и Python 3.9+.
   Root не нужен.
 - Сетевой доступ с хоста сканера до Home Assistant по HTTP(S).
 
-## Установка сканера
+## 🚀 Установка сканера
 
 1. Создайте long-lived token в Home Assistant:
    **Профиль → Security → Long-lived access tokens → Create token**.
@@ -99,7 +114,7 @@
    python3 lan_scan.py --loop
    ```
 
-### Параметры `config.json`
+### 📦 Параметры `config.json`
 
 | Параметр | По умолчанию | Описание |
 |---|---|---|
@@ -141,7 +156,7 @@ MAC приоритетнее IP.
 Ключи командной строки: `--config PATH`, `--subnet CIDR`, `--once`,
 `--loop`, `--interval SEC`, `--dry-run`.
 
-### Что публикуется в Home Assistant
+### 📡 Что публикуется в Home Assistant
 
 | Сущность | Состояние | Атрибуты |
 |---|---|---|
@@ -152,7 +167,7 @@ MAC приоритетнее IP.
 У каждого устройства в `devices`: `ip`, `mac`, `name`, `name_source`, `status`,
 `last_seen`, `first_seen`, `ports`.
 
-## Установка карточек
+## 🎨 Установка карточек
 
 1. Скопируйте файлы карт в `config/www` вашего Home Assistant (рядом с
    `configuration.yaml`):
@@ -183,7 +198,7 @@ MAC приоритетнее IP.
    (`Ctrl+Shift+R`) или меняйте суффикс `?v=N` в URL ресурса — `/local/`
    кэшируется браузером.
 
-## Карточка `custom:lan-map-card` — блок-схема
+## 🗺️ Карточка `custom:lan-map-card` — блок-схема
 
 Схема слева-направо: `Интернет → Маршрутизатор → шины LAN / Zigbee / Bluetooth →
 сетка устройств`. Сплошная линия — у устройства видны открытые порты (кабель),
@@ -230,7 +245,7 @@ grid_options:
 В masonry / `vertical-stack` достаточно `height: auto` или фиксированной высоты
 в пикселях.
 
-## Карточка `custom:lan-list-card` — список устройств
+## 📋 Карточка `custom:lan-list-card` — список устройств
 
 Единый список **всех** устройств: LAN из сканера плюс Zigbee, Bluetooth и Matter
 из реестра устройств Home Assistant. Устройства раскладываются в 1–4 колонки по
@@ -257,7 +272,7 @@ radio: true     # false — только LAN, без Zigbee/Bluetooth/Matter
 new_hours: 24   # сколько часов помечать устройство как «новое»; 0 — не помечать
 ```
 
-## Уведомление о новом устройстве
+## 🔔 Уведомление о новом устройстве
 
 Сканер помечает устройство `announced` сразу после публикации, а `sensor.lan_new`
 возвращается в `0`, поэтому событие происходит один раз на устройство.
@@ -282,12 +297,12 @@ action:
 Чтобы добавить push на телефон, допишите второе действие с вашим сервисом
 `notify.mobile_app_<имя_устройства>` и тем же текстом.
 
-## Пример дашборда
+## 📐 Пример дашборда
 
 Готовый пример — `examples/dashboard.yaml`: секция с картой на всю ширину
 (`column_span: 3`, `rows: 9`) и секция со списком устройств.
 
-## Ограничения
+## ⚠️ Ограничения
 
 - ICMP/ping недоступен без `CAP_NET_RAW`, поэтому устройства, которые не отвечают
   ни на один TCP-порт из `ports` и не видны в ARP, могут не определиться.
@@ -298,13 +313,13 @@ action:
 - Сканер не сканирует за пределами указанной подсети и не делает авторизацию в
   сервисах — только проверяет доступность портов и читает баннеры/заголовки.
 
-## Удаление
+## 🗑️ Удаление
 
 - Убрать задачу из `crontab -e` (или остановить `--loop`).
 - Удалить `~/.local/share/lan-map` и `~/.config/lan-map`.
 - В Home Assistant удалить сущности `sensor.lan_*` (или просто оставить, они
   перестанут обновляться), автоматизацию и ресурсы карточек.
 
-## Лицензия
+## 📄 Лицензия
 
 MIT — см. [LICENSE](LICENSE).
